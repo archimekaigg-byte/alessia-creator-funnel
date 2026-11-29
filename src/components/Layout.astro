@@ -1,7 +1,7 @@
 ---
 import config from '../../config/site.config.json';
 import '../styles/global.css';
-const { title, description, image = config.foto_a, robots = 'index,follow', canonicalPath = '/' } = Astro.props;
+const { title, description, image = config.foto_a, robots = 'index,follow', canonicalPath = '/', inApp = true } = Astro.props;
 const host = config.dominio.replace(/\/$/, '');
 const canonical = host + canonicalPath;
 const ogImage = new URL(image, host).href;
@@ -23,5 +23,8 @@ const colors = config.colori;
     <meta property="og:image" content={ogImage} />
     <meta property="og:url" content={canonical} />
   </head>
-  <body><slot /></body>
+  <body>
+    <slot />
+    {inApp && config.apri_nel_browser && <script is:inline src="/inapp.js" defer></script>}
+  </body>
 </html>

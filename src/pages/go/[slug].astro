@@ -3,6 +3,7 @@ import site from '../../../config/site.config.json';
 import Layout from '../../components/Layout.astro';
 import ProfileCard from '../../components/ProfileCard.astro';
 import Footer from '../../components/Footer.astro';
+import PageTwoBeacon from '../../components/PageTwoBeacon.astro';
 export const getStaticPaths = () => [{params:{slug:site.slug}}];
 ---
 <Layout title={`${site.nome} | Chat`} description={site.testo_pagina_2} image={site.foto_b} robots="noindex,nofollow" canonicalPath={`/go/${site.slug}`}>
@@ -29,8 +30,5 @@ export const getStaticPaths = () => [{params:{slug:site.slug}}];
     #age-confirmation:target {display:flex!important;pointer-events:auto!important;}
     #age-confirmation .age-actions a {min-height:54px;touch-action:manipulation;}
   </style>
-  <script>
-    const data=JSON.stringify({event:'page_two',referrer:document.referrer});
-    if (navigator.sendBeacon) navigator.sendBeacon('/api/events',new Blob([data],{type:'text/plain'}));
-  </script>
+  {site.tracking_attivo && <PageTwoBeacon />}
 </Layout>

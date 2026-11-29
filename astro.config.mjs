@@ -4,5 +4,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
-  vite: { build: { cssMinify: 'esbuild' } },
+  // The CSP in vercel.json allows only external scripts, so Vite must never inline them.
+  vite: { build: { cssMinify: 'esbuild', assetsInlineLimit: 0 } },
 });

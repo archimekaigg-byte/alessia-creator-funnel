@@ -1,5 +1,17 @@
-# Alessia independent creator funnel
+# Alessia creator funnel
 
-URL: https://alessia-creator-funnel.vercel.app/alessia
+Production: https://alessialions.vip (routes `/`, `/alessia`, `/go/alessia`, `/privacy-policy`).
 
-Edit config/site.config.json and replace photo placeholders in public/images. Turnstile must be enabled with a site key in config and TURNSTILE_SECRET_KEY in Vercel project env. Both creator profiles use the same provided Fanvue destination https://www.fanvue.com/wisterya. Tracking disabled by default. Replace privacy email before production use.
+## Configuration (`config/site.config.json`)
+
+- `url_destinazione`: Fanvue link behind the 18+ confirmation (CSS only, no script needed).
+- `foto_a`, `foto_b`: photos in `public/`.
+- `apri_nel_browser`: shows the "Open in your browser" card inside Instagram (`public/inapp.js`). Set to `false` to switch it off.
+- `tracking_attivo`: off by default. When off, no event is sent or recorded.
+- `email_contatto`: replace the placeholder before publishing; the privacy page hides `@example.com` addresses.
+
+## Rules
+
+- The Content-Security-Policy allows no inline scripts. Keep `assetsInlineLimit: 0`.
+- Serve the same pages and links to every visitor. No bot or reviewer filtering: Meta treats it as cloaking.
+- `api/age-confirm.js` and `AgeModal.astro` are not used by the current pages.
