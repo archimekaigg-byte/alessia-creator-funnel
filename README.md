@@ -6,7 +6,7 @@ Production: https://alessialions.vip (routes `/`, `/alessia`, `/go/alessia`, `/p
 
 - `url_destinazione`: Fanvue link behind the 18+ confirmation (CSS only, no script needed).
 - `foto_a`, `foto_b`: photos in `public/`.
-- `apri_nel_browser`: shows the "Open in your browser" card inside Instagram (`public/inapp.js`). Set to `false` to switch it off.
+- `apri_nel_browser`: shows the "Open in your browser" card inside Instagram (`public/inapp.js`). The card cannot be closed. Set to `false` to switch it off.
 - `tracking_attivo`: off by default. When off, no event is sent or recorded.
 - `email_contatto`: replace the placeholder before publishing; the privacy page hides `@example.com` addresses.
 

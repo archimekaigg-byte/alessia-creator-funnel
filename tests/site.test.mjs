@@ -37,6 +37,11 @@ test('browser card never filters or redirects visitors on its own', () => {
   assert.doesNotMatch(code, /fetch\(|sendBeacon|XMLHttpRequest/);
 });
 
+test('browser card offers no way to stay in the in-app browser', () => {
+  const code = read('public/inapp.js');
+  assert.doesNotMatch(code, /Continue here|inapp-continue|Escape|sessionStorage|\.remove\(\);\s*blocked/);
+});
+
 test('inline scripts stay disabled in the build', () => {
   assert.match(read('astro.config.mjs'), /assetsInlineLimit:\s*0/);
 });

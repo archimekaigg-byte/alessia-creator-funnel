@@ -20,9 +20,9 @@ const email = config.email_contatto.endsWith('@example.com') ? null : config.ema
       {tracking
         ? <p>Il sito registra inoltre la visita alla seconda pagina: data e ora, paese ricavato dalle intestazioni dell'hosting, sito di provenienza, tipo di browser e un'impronta (hash) dell'indirizzo IP. Gli eventi finiscono nei log di Vercel e, se è configurato un archivio Upstash Redis, vi restano fino a 30 giorni.</p>
         : <p>Le statistiche del sito sono disattivate: il sito non registra eventi sulle visite.</p>}
-      <h2>Cookie e memoria del browser</h2>
+      <h2>Cookie e browser</h2>
       <p>Le pagine del sito non impostano cookie di profilazione e non caricano strumenti di analisi o pubblicità di terze parti.</p>
-      {inApp && <p>Per proporre l'apertura nel browser quando la pagina è vista dentro Instagram, il sito legge sul tuo dispositivo il tipo di browser. Se scegli «Continue here», salva nella memoria di sessione del browser solo l'indicazione di non mostrare di nuovo l'avviso. Queste informazioni non vengono inviate al sito. Il pulsante «Copy link» copia l'indirizzo della pagina negli appunti.</p>}
+      {inApp && <p>Per chiedere l'apertura nel browser quando la pagina è vista dentro Instagram, il sito legge sul tuo dispositivo il tipo di browser. Queste informazioni non vengono inviate al sito. Il pulsante «Copy link» copia l'indirizzo della pagina negli appunti.</p>}
       <h2>Conferma dell'età</h2>
       <p>La conferma «Yes, I'm over 18» è un'autodichiarazione: il sito non la registra e non verifica documenti.</p>
       <h2>Collegamenti esterni</h2>
@@ -39,9 +39,9 @@ const email = config.email_contatto.endsWith('@example.com') ? null : config.ema
       {tracking
         ? <p>The site also records visits to the second page: date and time, country from hosting headers, referring site, browser type and a hash of the IP address. Events go to Vercel logs and, if an Upstash Redis store is configured, are kept there for up to 30 days.</p>
         : <p>Site statistics are switched off: the site does not record visit events.</p>}
-      <h2>Cookies and browser storage</h2>
+      <h2>Cookies and browser</h2>
       <p>The pages set no profiling cookies and load no third-party analytics or advertising tools.</p>
-      {inApp && <p>To suggest opening the page in your browser when it is viewed inside Instagram, the site reads your browser type on your device. If you choose “Continue here”, it stores in the browser’s session storage only a note not to show the card again. This information is not sent to the site. “Copy link” copies the page address to your clipboard.</p>}
+      {inApp && <p>To ask you to open the page in your browser when it is viewed inside Instagram, the site reads your browser type on your device. This information is not sent to the site. “Copy link” copies the page address to your clipboard.</p>}
       <h2>Age confirmation</h2>
       <p>“Yes, I’m over 18” is a self-declaration: the site does not record it and checks no documents.</p>
       <h2>External links</h2>

@@ -1,17 +1,15 @@
 /*
- * Inside Instagram's built-in browser, suggests opening the page in the phone's browser.
- * Every visitor gets the same page and the same links: this only adds a card that can be
- * dismissed. Nothing is sent to any server.
+ * Inside Instagram's built-in browser, asks the visitor to open the page in the phone's
+ * browser. The card cannot be closed. Every visitor gets the same page and the same links.
+ * Nothing is sent to any server.
  */
 (function () {
   'use strict';
 
-  var KEY = 'inapp-card-dismissed';
   var ua = navigator.userAgent || '';
   if (!/Instagram/i.test(ua)) return;
   var platform = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : '';
   if (!platform) return;
-  try { if (window.sessionStorage.getItem(KEY) === '1') return; } catch (e) { /* storage blocked */ }
 
   // The hash is left out: "#" would break the Android intent syntax.
   var url = location.origin + location.pathname + location.search;
@@ -38,7 +36,7 @@
 
   var title = make('h2', '', 'Open in your browser');
   title.id = 'inapp-title';
-  var text = make('p', '', 'You are viewing this page inside Instagram. You can open it in your phone’s browser.');
+  var text = make('p', '', 'To continue, open this page in your phone’s browser.');
   text.id = 'inapp-text';
   var open = make('a', 'primary-button', 'Open in browser');
   open.id = 'inapp-open';
@@ -51,25 +49,13 @@
   copy.id = 'inapp-copy';
   var status = make('p', 'inapp-help');
   status.setAttribute('aria-live', 'polite');
-  var stay = make('button', 'inapp-continue', 'Continue here');
-  stay.type = 'button';
-  stay.id = 'inapp-continue';
 
-  [title, text, open, help, copy, status, stay].forEach(function (el) { card.appendChild(el); });
+  [title, text, open, help, copy, status].forEach(function (el) { card.appendChild(el); });
   overlay.appendChild(card);
 
-  var blocked = Array.prototype.filter.call(document.body.children, function (el) { return !el.inert; });
-  blocked.forEach(function (el) { el.inert = true; });
+  Array.prototype.forEach.call(document.body.children, function (el) { el.inert = true; });
   document.body.appendChild(overlay);
   card.focus({ preventScroll: true });
-
-  function close() {
-    overlay.remove();
-    blocked.forEach(function (el) { el.inert = false; });
-    document.removeEventListener('keydown', onKey);
-    try { window.sessionStorage.setItem(KEY, '1'); } catch (e) { /* storage blocked */ }
-  }
-  function onKey(event) { if (event.key === 'Escape') close(); }
 
   function copied() { status.textContent = 'Link copied. Paste it into your browser.'; }
   function copyByHand() {
@@ -96,6 +82,4 @@
       copyByHand();
     }
   });
-  stay.addEventListener('click', close);
-  document.addEventListener('keydown', onKey);
 }());

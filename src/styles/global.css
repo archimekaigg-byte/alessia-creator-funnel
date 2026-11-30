@@ -5,6 +5,5 @@
 .inapp-card h2{margin:0}.inapp-card p{line-height:1.5;color:#ddd}.inapp-card .inapp-help{font-size:14px;margin:12px 0 0}.inapp-card .inapp-help:empty{margin:0}
 .inapp-card .secondary-button{width:100%;margin-top:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .inapp-url{width:100%;margin-top:12px;padding:8px;background:#0a0a0a;color:#fff;border:1px solid #555;border-radius:8px;font:inherit;font-size:14px}
-.inapp-continue{min-height:44px;margin-top:8px;border:0;background:none;color:#bbb;font:inherit;text-decoration:underline;cursor:pointer}
 .policy-shell{max-width:680px;margin:0 auto;padding:26px 18px 48px;line-height:1.65;overflow-wrap:break-word}
 .policy-switch{display:flex;gap:10px;margin:0 0 20px}.policy-switch button{min-height:44px;padding:0 16px;border:1px solid #777;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.policy-switch button[aria-pressed="true"]{background:#fff;color:#111}
