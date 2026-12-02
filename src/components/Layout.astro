@@ -25,6 +25,7 @@ const colors = config.colori;
   </head>
   <body>
     <slot />
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
     {inApp && config.apri_nel_browser && <script is:inline src="/inapp.js" defer></script>}
   </body>
 </html>
