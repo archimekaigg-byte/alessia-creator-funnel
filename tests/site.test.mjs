@@ -54,7 +54,7 @@ test('bio pages /hi -> /here and stories page /now are wired correctly', () => {
   assert.match(pageOf('hi'), /privacyHref="\/policy"/);
   assert.match(pageOf('here'), /canonicalPath="\/here"/);
   assert.match(pageOf('here'), /privacyHref="\/policy"/);
-  assert.match(pageOf('here'), /const destination = 'https:\/\/www\.youtube\.com\/watch\?v=dQw4w9WgXcQ';/);
+  assert.match(pageOf('here'), /const destination = 'https:\/\/bouncy\.ai\/Ale';/);
   assert.match(pageOf('now'), /canonicalPath="\/now"/);
   assert.match(pageOf('now'), /privacyHref="\/info"/);
   assert.match(pageOf('now'), /const destination = 'https:\/\/bouncy\.ai\/Ale';/);
