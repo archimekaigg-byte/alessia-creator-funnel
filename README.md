@@ -15,3 +15,10 @@ Production: https://alessialions.vip (routes `/`, `/alessia`, `/go/alessia`, `/p
 - The Content-Security-Policy allows no inline scripts. Keep `assetsInlineLimit: 0`.
 - Serve the same pages and links to every visitor. No bot or reviewer filtering: Meta treats it as cloaking.
 - `api/age-confirm.js` and `AgeModal.astro` are not used by the current pages.
+
+## Instagram pages
+
+- Stories link: `/now`, one page whose button leads to `https://bouncy.ai/Ale`.
+- Bio link: `/hi` → `/here`. The button on `/here` starts on a YouTube video and is switched to `https://bouncy.ai/Ale` on request.
+- These pages show no social links. Their footer links to a privacy page that names no company or service: `/info` (back to `/now`) and `/policy` (back to `/hi`), both from `src/components/NeutralPrivacy.astro`.
+- The existing pages (`/`, `/alessia`, `/go/alessia`, `/privacy-policy`) are unchanged.

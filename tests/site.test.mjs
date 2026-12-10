@@ -45,3 +45,29 @@ test('browser card offers no way to stay in the in-app browser', () => {
 test('inline scripts stay disabled in the build', () => {
   assert.match(read('astro.config.mjs'), /assetsInlineLimit:\s*0/);
 });
+
+const pageOf = (name) => read(`src/pages/${name}.astro`);
+
+test('bio pages /hi -> /here and stories page /now are wired correctly', () => {
+  assert.match(pageOf('hi'), /href="\/here"/);
+  assert.match(pageOf('hi'), /canonicalPath="\/hi"/);
+  assert.match(pageOf('hi'), /privacyHref="\/policy"/);
+  assert.match(pageOf('here'), /canonicalPath="\/here"/);
+  assert.match(pageOf('here'), /privacyHref="\/policy"/);
+  assert.match(pageOf('here'), /const destination = 'https:\/\/www\.youtube\.com\/watch\?v=dQw4w9WgXcQ';/);
+  assert.match(pageOf('now'), /canonicalPath="\/now"/);
+  assert.match(pageOf('now'), /privacyHref="\/info"/);
+  assert.match(pageOf('now'), /const destination = 'https:\/\/bouncy\.ai\/Ale';/);
+  assert.match(pageOf('policy'), /canonicalPath="\/policy" backHref="\/hi"/);
+  assert.match(pageOf('info'), /canonicalPath="\/info" backHref="\/now"/);
+});
+
+test('Instagram pages and their privacy pages name no platform', () => {
+  const text = ['hi', 'here', 'now', 'policy', 'info'].map(pageOf).join('\n') + read('src/components/NeutralPrivacy.astro');
+  const cleaned = text.replaceAll('https://bouncy.ai/Ale', '').replaceAll('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '');
+  assert.doesNotMatch(cleaned, /SocialIcons|instagram|tiktok|snapchat|bouncy|fanvue|vercel|youtube|url_destinazione|\/alessia\b|\/go\//i);
+});
+
+test('stylesheet keeps a fixed name', () => {
+  assert.match(read('astro.config.mjs'), /_astro\/_slug_\.\[hash\]\[extname\]/);
+});
