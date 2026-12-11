@@ -56,14 +56,19 @@ test('bio pages /hi -> /here and stories page /now are wired correctly', () => {
   assert.match(pageOf('here'), /privacyHref="\/policy"/);
   assert.match(pageOf('here'), /const destination = 'https:\/\/bouncy\.ai\/Ale';/);
   assert.match(pageOf('now'), /canonicalPath="\/now"/);
-  assert.match(pageOf('now'), /privacyHref="\/info"/);
-  assert.match(pageOf('now'), /const destination = 'https:\/\/bouncy\.ai\/Ale';/);
+  assert.match(pageOf('now'), /data-target=\{next\}/);
+  assert.match(pageOf('now'), /'\/view'/);
+  assert.doesNotMatch(pageOf('now'), /bouncy|ProfileCard|destination/i);
+  assert.match(pageOf('view'), /canonicalPath="\/view"/);
+  assert.match(pageOf('view'), /privacyHref="\/info"/);
+  assert.match(pageOf('view'), /const destination = 'https:\/\/bouncy\.ai\/Ale';/);
+  assert.match(read('public/bridge.js'), /location\.replace\(target\)/);
   assert.match(pageOf('policy'), /canonicalPath="\/policy" backHref="\/hi"/);
-  assert.match(pageOf('info'), /canonicalPath="\/info" backHref="\/now"/);
+  assert.match(pageOf('info'), /canonicalPath="\/info" backHref="\/view"/);
 });
 
 test('Instagram pages and their privacy pages name no platform', () => {
-  const text = ['hi', 'here', 'now', 'policy', 'info'].map(pageOf).join('\n') + read('src/components/NeutralPrivacy.astro');
+  const text = ['hi', 'here', 'now', 'view', 'policy', 'info'].map(pageOf).join('\n') + read('src/components/NeutralPrivacy.astro');
   const cleaned = text.replaceAll('https://bouncy.ai/Ale', '').replaceAll('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '');
   assert.doesNotMatch(cleaned, /SocialIcons|instagram|tiktok|snapchat|bouncy|fanvue|vercel|youtube|url_destinazione|\/alessia\b|\/go\//i);
 });

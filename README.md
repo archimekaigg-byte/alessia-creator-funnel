@@ -18,7 +18,7 @@ Production: https://alessialions.vip (routes `/`, `/alessia`, `/go/alessia`, `/p
 
 ## Instagram pages
 
-- Stories link: `/now`, one page whose button leads to `https://bouncy.ai/Ale`.
+- Stories link: `/now` → `/view`. `/now` only asks to open `/view` in the phone's browser (`public/bridge.js`): inside Instagram it shows the open-in-browser card, in any other browser it goes straight to `/view`. The button on `/view` leads to `https://bouncy.ai/Ale`.
 - Bio link: `/hi` → `/here`. The button on `/here` leads to `https://bouncy.ai/Ale`.
-- These pages show no social links. Their footer links to a privacy page that names no company or service: `/info` (back to `/now`) and `/policy` (back to `/hi`), both from `src/components/NeutralPrivacy.astro`.
+- These pages show no social links. Their footer links to a privacy page that names no company or service: `/info` (back to `/view`) and `/policy` (back to `/hi`), both from `src/components/NeutralPrivacy.astro`.
 - The existing pages (`/`, `/alessia`, `/go/alessia`, `/privacy-policy`) are unchanged.
